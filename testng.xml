@@ -1,0 +1,36 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Prior Leasing UI Tests" verbose="1">
+    <listeners>
+        <listener class-name="az.priorleasing.utils.ScreenshotListener"/>
+    </listeners>
+
+    <test name="Ana sehife">
+        <classes>
+            <class name="az.priorleasing.tests.HomePageTest"/>
+        </classes>
+    </test>
+
+    <test name="Menyu naviqasiyasi">
+        <classes>
+            <class name="az.priorleasing.tests.NavigationTest"/>
+        </classes>
+    </test>
+
+    <test name="Buttonlar ve linkler">
+        <classes>
+            <class name="az.priorleasing.tests.ButtonsTest"/>
+        </classes>
+    </test>
+
+    <test name="Dil kecidi">
+        <classes>
+            <class name="az.priorleasing.tests.LanguageSwitchTest"/>
+        </classes>
+    </test>
+
+    <test name="Qirilmis linkler">
+        <classes>
+            <class name="az.priorleasing.tests.BrokenLinksTest"/>
+        </classes>
+    </test>
+</suite>
