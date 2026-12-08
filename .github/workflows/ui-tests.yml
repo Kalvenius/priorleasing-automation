@@ -1,0 +1,51 @@
+name: UI Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # Actions səhifəsindən "Run workflow" düyməsi ilə əl ilə işə salmaq
+
+permissions:
+  contents: read
+  checks: write             # test nəticələrini "Checks" kimi göstərmək üçün
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest  # Google Chrome burada artıq quraşdırılıb
+    timeout-minutes: 45
+
+    steps:
+      - name: Kodu yüklə
+        uses: actions/checkout@v4
+
+      - name: Java 17 quraşdır
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Testləri işə sal (headless Chrome)
+        run: mvn -B test -Dheadless=true -DslowMo=0 -Dmaven.test.failure.ignore=true
+
+      - name: Test nəticələrini göstər
+        if: always()
+        uses: mikepenz/action-junit-report@v4
+        with:
+          report_paths: 'target/surefire-reports/TEST-*.xml'
+          check_name: 'Test nəticələri'
+          detailed_summary: true
+          include_passed: true
+          fail_on_failure: true
+
+      - name: Hesabatları və ekran şəkillərini yüklə
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-hesabatlari
+          path: |
+            target/surefire-reports/
+            target/screenshots/
+          if-no-files-found: ignore
+          retention-days: 14

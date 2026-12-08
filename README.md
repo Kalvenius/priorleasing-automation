@@ -1,5 +1,7 @@
 # Prior Leasing - UI Automation (Java + Selenium + TestNG)
 
+[![UI Tests](https://github.com/Kalvenius/priorleasing-automation/actions/workflows/ui-tests.yml/badge.svg)](https://github.com/Kalvenius/priorleasing-automation/actions/workflows/ui-tests.yml)
+
 https://priorleasing.az saytı üçün avtomatlaşdırılmış UI testləri.
 
 ## Nə yoxlanılır
