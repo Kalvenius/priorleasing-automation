@@ -106,3 +106,4 @@ git add .
 git commit -m "Dəyişikliyin qısa təsviri"
 git push
 ```
+
